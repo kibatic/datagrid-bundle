@@ -9,38 +9,40 @@
             "checker": {
                 "main": "dist/checker_controller.js",
                 "name": "checker",
-                "webpackMode": "eager",
-                "fetch": "eager",
+                "webpackMode": "lazy",
+                "fetch": "lazy",
                 "enabled": true
             },
             "filters-collapse": {
                 "main": "dist/filters_collapse_controller.js",
                 "name": "filters-collapse",
-                "webpackMode": "eager",
-                "fetch": "eager",
+                "webpackMode": "lazy",
+                "fetch": "lazy",
                 "enabled": true
             },
             "batch": {
                 "main": "dist/batch_controller.js",
                 "name": "batch",
-                "webpackMode": "eager",
-                "fetch": "eager",
+                "webpackMode": "lazy",
+                "fetch": "lazy",
                 "enabled": true
             },
             "form-turbo-frame-updater": {
                 "main": "dist/form_turbo_frame_updater_controller.js",
                 "name": "form-turbo-frame-updater",
-                "webpackMode": "eager",
-                "fetch": "eager",
+                "webpackMode": "lazy",
+                "fetch": "lazy",
                 "enabled": true
             }
         },
         "importmap": {
-            "@hotwired/stimulus": "^3.0.0"
+            "@hotwired/stimulus": "^3.0.0",
+            "sweetalert2": "^11.0"
         }
     },
     "peerDependencies": {
-        "@hotwired/stimulus": "^3.0.0"
+        "@hotwired/stimulus": "^3.0.0",
+        "sweetalert2": "^11.0"
     },
     "devDependencies": {
         "@hotwired/stimulus": "^3.0.0"

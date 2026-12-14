@@ -1,5 +1,14 @@
 import { Controller } from '@hotwired/stimulus';
-import {debounce} from "lodash/function";
+
+// Appelle fn une fois que l'appelant s'est tu pendant delay millisecondes.
+function debounce(fn, delay) {
+    let timer = null;
+
+    return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+}
 
 export default class extends Controller {
     static values = {

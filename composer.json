@@ -20,7 +20,9 @@
     "knplabs/knp-paginator-bundle": "^5.8|^6.3",
     "symfony/property-access": "^6.3|^7.0|^8.0",
     "symfony/form": "^6.3|^7.0|^8.0",
-    "symfony/options-resolver": "^6.3|^7.0|^8.0"
+    "symfony/options-resolver": "^6.3|^7.0|^8.0",
+    "symfony/ux-icons": "^2.17|^3.0",
+    "symfony/ux-twig-component": "^2.13|^3.0"
   },
   "autoload": {
     "psr-4": {

@@ -1,20 +1,13 @@
 {% if value is not null -%}
-    {%- set action = {
-        'url': path(parameters.route, {'id': value.id}|merge(parameters.route_extra_params|default([]))),
-        'name': value,
-        'target': parameters.target|default(''),
-        'suffix': parameters.suffix|default(''),
-        'class': parameters.class|default('')
-    } -%}
-    {%- set as_link = as_link|default(true) -%}
+    {%- set target = parameters.target|default(parameters.frame_target_top|default(false) ? '_top' : '') -%}
+    {%- set class = parameters.class|default('') -%}
 
-    <twig:a
-        href="{{ path(parameters.route, {'id': value.id}|merge(parameters.route_extra_params|default([]))) }}"
-        modal="{{ action.modal is defined and action.modal }}"
-        target="{{ action.target is defined ? action.target : (action.frame_target_top ?? false) ? '_top' : '' }}"
+    <a href="{{ path(parameters.route, {'id': value.id}|merge(parameters.route_extra_params|default([]))) }}"
+        {%- if target is not empty %} target="{{ target }}"{% endif -%}
+        {%- if class is not empty %} class="{{ class }}"{% endif -%}
     >
-        {{ value|trans }}
-    </twig:a>
+        {{- value|trans -}}
+    </a>
 {% else -%}
     {{- null_value|default('-') -}}
 {%- endif %}

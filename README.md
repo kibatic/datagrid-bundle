@@ -187,6 +187,28 @@ Requirements
 - PHP 8.1 or higher
 - Doctrine ORM
 
+Dependencies
+------------
+
+PHP :
+
+- `symfony/ux-twig-component` : `<twig:datagrid>`, `<twig:datagrid-filters>` and the `twig.component` tags.
+- `symfony/ux-icons` : the kibatic theme renders its icons with `<twig:ux:icon name="bi:...">`.
+
+JavaScript (declared in `assets/package.json`, added by Flex to the importmap of AssetMapper apps) :
+
+- `sweetalert2` : confirmation dialog of the `batch` controller.
+- Turbo frames : only needed by `form-turbo-frame-updater` (realtime filtering).
+
+The Stimulus controllers are loaded lazily.
+
+The batch form of the bootstrap5 theme expects a `confirm` Stimulus controller from the host application.
+It is attached to the form (`data-controller="confirm"`) when the selected action asks for a confirmation.
+The `<option>` of the selected action carries `data-confirm`, `data-confirm-text` and `data-confirm-title`.
+The theme copies the last two to the form as the Stimulus values `confirmTextValue` and `confirmTitleValue`.
+On submit, the controller must ask for a confirmation with that title and text (the text may contain simple HTML), then submit the form only if confirmed.
+Without text or title, it falls back to its own default messages.
+
 Pagination
 ----------
 
