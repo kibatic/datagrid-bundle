@@ -2,4 +2,4 @@
    `format` (ex. 'd/m/Y' pour une colonne purement date). #}
 {% set format = parameters.format|default('d/m/Y H:i') %}
 
-<span class="datetime">{% if value is not null %}{{ value|date(format) }}{% else %}{{ null_value|default('-') }}{% endif %}</span>
+<span class="datetime">{% if value is not null %}{{ value|date(format) }}{% else %}{{ parameters.null_value|default(null_value|default('-')) }}{% endif %}</span>

@@ -31,7 +31,7 @@
                                 grid.pagination.route,
                                 grid.pagination.params|merge({
                                     'sort_by': column.sortable,
-                                    'sort_order': grid.request.query.get('sort_order') == 'ASC' ? 'DESC' : 'ASC'
+                                    'sort_order': grid.sortOrder == 'ASC' ? 'DESC' : 'ASC'
                                 })
                             ) %}
                             <a href="{{ sortUrl }}" title="{{ 'Sort'|trans({}, 'KibaticDatagridBundle') }}">{{ column.name|trans }}</a>

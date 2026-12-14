@@ -7,7 +7,7 @@
                        variantes : success / warning / danger / info / brand / neutral
       - trueLabel / falseLabel : libellés (défaut : traductions du bundle)
 
-    Valeur nulle : affiche null_value (défaut '—'), sans badge.
+    Valeur nulle : affiche le paramètre null_value (défaut '—'), sans badge.
 
     Exemples :
       - oui important / non neutre :   (défauts) → vert / gris
@@ -15,7 +15,7 @@
       - oui ok / non erreur :          {falseVariant: 'danger'}
 #}
 {% if value is null %}
-    <span class="cell-muted">{{ null_value|default('—') }}</span>
+    <span class="cell-muted">{{ parameters.null_value|default(null_value|default('—')) }}</span>
 {% else %}
     {% set variant = value ? (parameters.trueVariant ?? 'success') : (parameters.falseVariant ?? 'neutral') %}
     {% set label = value

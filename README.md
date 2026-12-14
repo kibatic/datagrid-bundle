@@ -215,6 +215,10 @@ Pagination
 A page past the last one follows the `page_out_of_range` option of `knp_paginator` (an empty list by default).
 A `page` parameter that is not a positive integer is read as page 1.
 
+Rows per page are best set with `setItemsPerPage()` in the GridBuilder.
+Without it, the grid falls back to `knp_paginator.page_limit`.
+KnpPaginator also uses that option as the maximum number of pages, so setting it caps the pagination.
+
 Kibatic theme font
 ------------------
 

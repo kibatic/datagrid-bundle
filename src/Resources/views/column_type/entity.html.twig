@@ -9,5 +9,5 @@
         {{- value|trans -}}
     </a>
 {% else -%}
-    {{- null_value|default('-') -}}
+    {{- parameters.null_value|default(null_value|default('-')) -}}
 {%- endif %}

@@ -45,8 +45,14 @@ class KibaticDatagridExtension extends Extension implements PrependExtensionInte
             return false;
         }
 
-        // check that FrameworkBundle 6.3 or higher is installed
         $bundlesMetadata = $container->getParameter('kernel.bundles_metadata');
+
+        // Symfony 8 : AssetMapper a son propre bundle.
+        if (isset($bundlesMetadata['AssetMapperBundle'])) {
+            return true;
+        }
+
+        // Symfony 6.3 et 7 : la configuration d'AssetMapper est dans FrameworkBundle.
         if (!isset($bundlesMetadata['FrameworkBundle'])) {
             return false;
         }
