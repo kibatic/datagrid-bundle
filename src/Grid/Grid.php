@@ -57,6 +57,26 @@ class Grid
         return $this->request;
     }
 
+    /**
+     * Colonne de tri demandée, null si le paramètre est absent ou n'est pas une chaîne.
+     */
+    public function getSortBy(): ?string
+    {
+        $value = $this->request->query->all()['sort_by'] ?? null;
+
+        return \is_string($value) ? $value : null;
+    }
+
+    /**
+     * Direction de tri demandée (ASC ou DESC), null si le paramètre est absent ou n'est pas une chaîne.
+     */
+    public function getSortOrder(): ?string
+    {
+        $value = $this->request->query->all()['sort_order'] ?? null;
+
+        return \is_string($value) ? GridBuilder::sortDirection($value) : null;
+    }
+
     public function getPagination(): PaginationInterface
     {
         return $this->pagination;

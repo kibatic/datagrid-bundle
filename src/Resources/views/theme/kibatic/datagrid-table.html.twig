@@ -61,8 +61,8 @@
                     {% if column.headerAttr.class is defined %}
                         {% set th_class = th_class ~ ' ' ~ column.headerAttr.class %}
                     {% endif %}
-                    {% set current_order = grid.request.query.get('sort_order') %}
-                    {% set is_sorted = column.sortable is not null and grid.request.query.get('sort_by') == column.sortable %}
+                    {% set current_order = grid.sortOrder %}
+                    {% set is_sorted = column.sortable is not null and grid.sortBy == column.sortable %}
 
                     <th class="{{ th_class }}{% if column.sortable is not null %} sortable{% endif %}{% if is_sorted %} sorted{% endif %}"{{ column.headerAttr|filter((v, k) => k != 'class')|inline_attr }}>
                         {% if not (column.name starts with '_') %}

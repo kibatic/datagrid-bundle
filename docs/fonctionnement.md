@@ -158,6 +158,9 @@ On peut donc passer son propre chemin de template à `addColumn`.
 
 Les templates la reçoivent résolue via `column.templateParameters(item)`.
 
+- `templateParameters['null_value']` → texte affiché quand la valeur est nulle
+  (`datetime`, `entity`, `boolean` du thème kibatic). Par défaut `-` (`—` pour `boolean`).
+
 #### `col_class` vs `headerAttr` : cellule vs en-tête
 
 - `templateParameters['col_class']` → classe CSS posée sur chaque **`<td>`**
