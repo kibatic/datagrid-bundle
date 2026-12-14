@@ -159,7 +159,9 @@ On peut donc passer son propre chemin de template à `addColumn`.
 Les templates la reçoivent résolue via `column.templateParameters(item)`.
 
 - `templateParameters['null_value']` → texte affiché quand la valeur est nulle
-  (`datetime`, `entity`, `boolean` du thème kibatic). Par défaut `-` (`—` pour `boolean`).
+  (`datetime`, `entity`, `boolean` du thème kibatic).
+  Par défaut `-`, sauf `boolean` dont le défaut est le tiret long existant.
+  Une chaîne vide retombe sur le défaut (le filtre Twig `default` la traite comme absente).
 
 #### `col_class` vs `headerAttr` : cellule vs en-tête
 
