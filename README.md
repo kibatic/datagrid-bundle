@@ -183,9 +183,48 @@ If you're using a datagrid inside a live component (symfony ux), [you'll need to
 Requirements
 ------------
 
-- Symfony 6
-- PHP 8.2
+- Symfony 6.3, 7 or 8 (cf. `composer.json`)
+- PHP 8.1 or higher
 - Doctrine ORM
+
+Dependencies
+------------
+
+PHP :
+
+- `symfony/ux-twig-component` : `<twig:datagrid>`, `<twig:datagrid-filters>` and the `twig.component` tags.
+- `symfony/ux-icons` : the kibatic theme renders its icons with `<twig:ux:icon name="bi:...">`.
+
+JavaScript (declared in `assets/package.json`, added by Flex to the importmap of AssetMapper apps) :
+
+- `sweetalert2` : confirmation dialog of the `batch` controller.
+- Turbo frames : only needed by `form-turbo-frame-updater` (realtime filtering).
+
+The Stimulus controllers are loaded lazily.
+
+The batch form of the bootstrap5 theme expects a `confirm` Stimulus controller from the host application.
+It is attached to the form (`data-controller="confirm"`) when the selected action asks for a confirmation.
+The `<option>` of the selected action carries `data-confirm`, `data-confirm-text` and `data-confirm-title`.
+The theme copies the last two to the form as the Stimulus values `confirmTextValue` and `confirmTitleValue`.
+On submit, the controller must ask for a confirmation with that title and text (the text may contain simple HTML), then submit the form only if confirmed.
+Without text or title, it falls back to its own default messages.
+
+Pagination
+----------
+
+A page past the last one follows the `page_out_of_range` option of `knp_paginator` (an empty list by default).
+A `page` parameter that is not a positive integer is read as page 1.
+
+Kibatic theme font
+------------------
+
+The Sass entry `kibatic/datagrid` serves the Inter font from the bundle.
+By default the path to the font files assumes the bundle lives in `packages/`.
+For another location (`vendor/` for example), give the fonts folder, relative to the root Sass file, with `$fonts-url` :
+
+```scss
+@use 'kibatic/datagrid' with ($fonts-url: '../vendor/kibatic/datagrid-bundle/assets/dist/fonts');
+```
 
 Roadmap
 -------

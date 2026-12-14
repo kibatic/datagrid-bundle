@@ -11,13 +11,6 @@ services:
     tags:
       - { name: twig.extension }
 
-  Kibatic\DatagridBundle\Maker\MakeDatagrid:
-    arguments:
-      $entityHelper: '@maker.doctrine_helper'
-      $formTypeRenderer: '@maker.renderer.form_type_renderer'
-    tags:
-      - { name: maker.command }
-
   Kibatic\DatagridBundle\Twig\Components\DatagridComponent:
     tags:
         - twig.component: { key: 'datagrid', template: '@KibaticDatagrid/components/datagrid.html.twig' }

@@ -13,6 +13,12 @@ use Symfony\Component\Translation\TranslatableMessage;
 
 class GridBuilder
 {
+    /**
+     * Nom de paramètre que la requête ne peut pas porter : PHP tronque les noms de paramètre au premier octet nul.
+     * Donné à KnpPaginator comme nom de ses paramètres de tri et de filtre, il les rend sans effet.
+     */
+    private const UNREACHABLE_PARAMETER = "\0kibatic-datagrid";
+
     private QueryBuilder $queryBuilder;
     private ?Request $request;
     private ?FormInterface $filtersForm;
@@ -231,8 +237,9 @@ class GridBuilder
 
     private function applySort(): void
     {
-        $sortBy = $this->request->query->get('sort_by');
-        $direction = $this->request->query->get('sort_order', 'ASC');
+        $query = $this->request->query->all();
+        $sortBy = $query['sort_by'] ?? null;
+        $direction = self::sortDirection($query['sort_order'] ?? null);
 
         if ($sortBy === null) {
             return;
@@ -261,6 +268,42 @@ class GridBuilder
 
             $this->queryBuilder->orderBy($column->sortable, $direction);
         }
+    }
+
+    /**
+     * Direction de tri : ASC ou DESC sans tenir compte de la casse, ASC pour toute autre valeur.
+     */
+    public static function sortDirection(mixed $value): string
+    {
+        return \is_string($value) && strtoupper($value) === 'DESC' ? 'DESC' : 'ASC';
+    }
+
+    /**
+     * Numéro de page : un entier décimal supérieur ou égal à 1 dont le décalage tient dans un int, sinon 1.
+     * Une page au-delà de la dernière reste confiée à KnpPaginator.
+     */
+    public static function pageNumber(mixed $value, int $itemsPerPage): int
+    {
+        if (\is_int($value)) {
+            $value = (string) $value;
+        }
+
+        if (!\is_string($value) || !ctype_digit($value)) {
+            return 1;
+        }
+
+        $page = (int) $value;
+
+        // Une valeur au-delà de PHP_INT_MAX est ramenée à PHP_INT_MAX par (int).
+        if ($page < 1 || (string) $page !== ltrim($value, '0')) {
+            return 1;
+        }
+
+        if ($page - 1 > intdiv(PHP_INT_MAX, max(1, $itemsPerPage))) {
+            return 1;
+        }
+
+        return $page;
     }
 
     public function applyFilters(): void
@@ -375,12 +418,21 @@ class GridBuilder
             $this->applySort();
             $this->applyFilters();
 
+            // La même limite sert au contrôle du numéro de page et à la requête.
+            $itemsPerPage = $this->itemsPerPage ?? $this->defaultItemsPerPage ?? 25;
+
             $pagination = $this->paginator->paginate(
                 $this->queryBuilder->getQuery(),
-                $this->request->query->getInt($this->paginationKey, 1),
-                $this->itemsPerPage,
+                self::pageNumber($this->request->query->all()[$this->paginationKey] ?? null, $itemsPerPage),
+                $itemsPerPage,
                 [
                     'pageParameterName' => $this->paginationKey,
+                    // Le tri et les filtres sont ceux de la grille, pas ceux de KnpPaginator.
+                    PaginatorInterface::SORT_FIELD_PARAMETER_NAME => self::UNREACHABLE_PARAMETER,
+                    PaginatorInterface::SORT_DIRECTION_PARAMETER_NAME => self::UNREACHABLE_PARAMETER,
+                    PaginatorInterface::FILTER_FIELD_PARAMETER_NAME => self::UNREACHABLE_PARAMETER,
+                    PaginatorInterface::FILTER_VALUE_PARAMETER_NAME => self::UNREACHABLE_PARAMETER,
+                    PaginatorInterface::DEFAULT_SORT_FIELD_NAME => null,
                 ]
             );
 

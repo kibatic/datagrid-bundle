@@ -20,14 +20,25 @@
     "knplabs/knp-paginator-bundle": "^5.8|^6.3",
     "symfony/property-access": "^6.3|^7.0|^8.0",
     "symfony/form": "^6.3|^7.0|^8.0",
-    "symfony/options-resolver": "^6.3|^7.0|^8.0"
+    "symfony/options-resolver": "^6.3|^7.0|^8.0",
+    "symfony/ux-icons": "^2.17|^3.0",
+    "symfony/ux-twig-component": "^2.13|^3.0"
   },
   "autoload": {
     "psr-4": {
       "Kibatic\\DatagridBundle\\": "src"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Kibatic\\DatagridBundle\\Tests\\": "tests/"
+    }
+  },
   "require-dev": {
-    "symfony/asset-mapper": "^7.0|^8.0"
+    "phpunit/phpunit": "^10.5 || ^11 || ^12",
+    "symfony/asset-mapper": "^7.0|^8.0",
+    "symfony/framework-bundle": "^6.3|^7.0|^8.0",
+    "symfony/twig-bundle": "^6.3|^7.0|^8.0",
+    "symfony/yaml": "^6.3|^7.0|^8.0"
   }
 }

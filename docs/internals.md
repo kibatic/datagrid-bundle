@@ -212,7 +212,7 @@ JS publié tel quel (pas d'étape de build) — on édite directement les fichie
 | `batch` | Sélection par lot : barre d'actions, compteur, master checkbox, confirmation (SweetAlert2), soumission du form batch |
 | `checker` | Version minimale historique du « tout cocher » (thème bootstrap5) |
 | `filters-collapse` | Replie/déplie les filtres avancés (toggle `.is-expanded`, le CSS fait le reste) |
-| `form-turbo-frame-updater` | Soumet le form de filtres en tâche de fond et recharge des turbo-frames (dépend de lodash `debounce`) |
+| `form-turbo-frame-updater` | Soumet le form de filtres en tâche de fond et recharge des turbo-frames (avec un `debounce` local de 250 ms) |
 
 Le form batch du thème kibatic est **hors** de la table (attribut HTML `form=`
 sur les checkboxes) car des cellules contiennent leurs propres formulaires —

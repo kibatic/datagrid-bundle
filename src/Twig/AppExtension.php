@@ -40,21 +40,28 @@ class AppExtension extends AbstractExtension
                 $value = $attributes[$key];
 
                 if (!\is_scalar($value) && null !== $value) {
-                    throw new \LogicException(sprintf('A "%s" was passed, the value is not a scalar (it\'s a %s)', $key, $key, get_debug_type($value)));
+                    throw new \LogicException(sprintf('A "%s" was passed, the value is not a scalar (it\'s a %s)', $key, get_debug_type($value)));
                 }
 
                 if (null === $value) {
                     throw new \Exception('Passing "null" as an attribute value is forbidden');
                 }
 
+                $name = self::escape($key);
+
                 return match ($value) {
-                    true => "{$carry} {$key}",
+                    true => "{$carry} {$name}",
                     false => $carry,
-                    default => sprintf('%s %s="%s"', $carry, $key, $value),
+                    default => sprintf('%s %s="%s"', $carry, $name, self::escape((string) $value)),
                 };
             },
             ''
         );
+    }
+
+    private static function escape(string $text): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     public function inlineIf(array $array, string $separator = ' '): string

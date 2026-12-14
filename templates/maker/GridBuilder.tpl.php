@@ -17,7 +17,7 @@ use function Symfony\Component\Translation\t;
         parent::__construct($requestStack, $paginator, $params);
     }
 
-    public function initialize(QueryBuilder $queryBuilder = null, FormInterface $filtersForm = null, Request $request = null): GridBuilder
+    public function initialize(?QueryBuilder $queryBuilder = null, ?FormInterface $filtersForm = null, ?Request $request = null): GridBuilder
     {
         $queryBuilder ??= $this->repository->createQueryBuilder('<?= $query_entity_alias ?>')
             ->orderBy('<?= $query_entity_alias ?>.id', 'ASC')

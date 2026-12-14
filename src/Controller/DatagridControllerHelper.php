@@ -32,10 +32,13 @@ trait DatagridControllerHelper
 
     protected function assertBatchCsrfTokenValid(Request $request, string $datagridBuilderClass): void
     {
-        $token = $request->getPayload()->get('_batch_csrf_token');
+        // Valeur brute : un jeton envoyé sous forme de tableau est un jeton invalide, pas une requête mal formée.
+        $token = $request->getPayload()->all()['_batch_csrf_token'] ?? null;
 
-        if (!$this->isCsrfTokenValid($datagridBuilderClass, $token)) {
-            throw new AccessDeniedHttpException("Invalid CSRF token\nid : $tokenId\ntoken : $token");
+        if (!\is_string($token) || !$this->isCsrfTokenValid($datagridBuilderClass, $token)) {
+            $shown = \is_string($token) ? $token : get_debug_type($token);
+
+            throw new AccessDeniedHttpException("Invalid CSRF token\nid : $datagridBuilderClass\ntoken : $shown");
         }
     }
 
