@@ -6,17 +6,24 @@
 //  sur le chemin logique @kibatic/datagrid-bundle/fonts/.
 //
 //  NB : la sass-bundle résout les url() relativement au fichier sass
-//  RACINE du projet (app.scss), pas à ce partial. Le chemin ci-dessous
-//  suppose donc que le bundle est chargé dans packages/ (convention
-//  Kibatic). Pour une autre arborescence, surcharger ces @font-face.
+//  RACINE du projet (app.scss), pas à ce partial.
+//  Le chemin par défaut de $fonts-url suppose donc que le bundle est
+//  chargé dans packages/ (convention Kibatic).
+//  Pour une autre arborescence (vendor/ par exemple), donner le dossier
+//  des polices, relatif au fichier racine :
+//
+//      @use 'kibatic/datagrid' with ($fonts-url: '../vendor/kibatic/datagrid-bundle/assets/dist/fonts');
 // =========================================================
+
+// Dossier des fichiers .woff2, sans barre oblique finale.
+$fonts-url: '../../packages/datagrid-bundle/assets/dist/fonts' !default;
 
 @font-face {
     font-family: 'Inter var';
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
-    src: url('../../packages/datagrid-bundle/assets/dist/fonts/InterVariable.woff2') format('woff2');
+    src: url('#{$fonts-url}/InterVariable.woff2') format('woff2');
 }
 
 @font-face {
@@ -24,5 +31,5 @@
     font-style: italic;
     font-weight: 100 900;
     font-display: swap;
-    src: url('../../packages/datagrid-bundle/assets/dist/fonts/InterVariable-Italic.woff2') format('woff2');
+    src: url('#{$fonts-url}/InterVariable-Italic.woff2') format('woff2');
 }

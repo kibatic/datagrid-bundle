@@ -35,7 +35,7 @@ trait DatagridControllerHelper
         $token = $request->getPayload()->get('_batch_csrf_token');
 
         if (!$this->isCsrfTokenValid($datagridBuilderClass, $token)) {
-            throw new AccessDeniedHttpException("Invalid CSRF token\nid : $tokenId\ntoken : $token");
+            throw new AccessDeniedHttpException("Invalid CSRF token\nid : $datagridBuilderClass\ntoken : $token");
         }
     }
 

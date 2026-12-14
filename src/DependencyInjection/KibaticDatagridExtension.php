@@ -2,6 +2,7 @@
 
 namespace Kibatic\DatagridBundle\DependencyInjection;
 
+use Symfony\Bundle\MakerBundle\MakerBundle;
 use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -13,11 +14,16 @@ class KibaticDatagridExtension extends Extension implements PrependExtensionInte
 {
     public function load(array $configs, ContainerBuilder $container): void
     {
-        (new YamlFileLoader(
+        $loader = new YamlFileLoader(
             $container,
             new FileLocator(dirname(__DIR__) . '/Resources/config')
-        ))
-            ->load('services.yaml');
+        );
+        $loader->load('services.yaml');
+
+        // La commande make:datagrid n'existe que si symfony/maker-bundle est installé.
+        if (class_exists(MakerBundle::class)) {
+            $loader->load('maker.yaml');
+        }
     }
 
     public function prepend(ContainerBuilder $container): void

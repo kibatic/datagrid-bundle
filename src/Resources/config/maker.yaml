@@ -1,0 +1,12 @@
+# Chargé par KibaticDatagridExtension seulement si symfony/maker-bundle est installé.
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Kibatic\DatagridBundle\Maker\MakeDatagrid:
+    arguments:
+      $entityHelper: '@maker.doctrine_helper'
+      $formTypeRenderer: '@maker.renderer.form_type_renderer'
+    tags:
+      - { name: maker.command }

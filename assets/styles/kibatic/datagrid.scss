@@ -8,10 +8,17 @@
 //  existante : ni sur les éléments de base (html/body/h1…), ni sur les
 //  classes Bootstrap partagées hors datagrid.
 //
+//  Le dossier de la police Inter se règle par $fonts-url (cf. base/fonts) :
+//
+//      @use 'kibatic/datagrid' with ($fonts-url: '...');
+//
 //  La couleur de marque est adoptée du projet hôte (--bs-primary) si présente.
 // =========================================================
 
-@use 'base/fonts';
+// Dossier de la police : null laisse la valeur par défaut de base/fonts.
+$fonts-url: null !default;
+
+@use 'base/fonts' with ($fonts-url: $fonts-url);
 @use 'abstracts/variables';
 @use 'styles';
 

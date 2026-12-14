@@ -183,9 +183,20 @@ If you're using a datagrid inside a live component (symfony ux), [you'll need to
 Requirements
 ------------
 
-- Symfony 6
-- PHP 8.2
+- Symfony 6.3, 7 or 8 (cf. `composer.json`)
+- PHP 8.1 or higher
 - Doctrine ORM
+
+Kibatic theme font
+------------------
+
+The Sass entry `kibatic/datagrid` serves the Inter font from the bundle.
+By default the path to the font files assumes the bundle lives in `packages/`.
+For another location (`vendor/` for example), give the fonts folder, relative to the root Sass file, with `$fonts-url` :
+
+```scss
+@use 'kibatic/datagrid' with ($fonts-url: '../vendor/kibatic/datagrid-bundle/assets/dist/fonts');
+```
 
 Roadmap
 -------
