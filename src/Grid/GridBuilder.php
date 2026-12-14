@@ -418,12 +418,13 @@ class GridBuilder
             $this->applySort();
             $this->applyFilters();
 
+            // La même limite sert au contrôle du numéro de page et à la requête.
             $itemsPerPage = $this->itemsPerPage ?? $this->defaultItemsPerPage ?? 25;
 
             $pagination = $this->paginator->paginate(
                 $this->queryBuilder->getQuery(),
                 self::pageNumber($this->request->query->all()[$this->paginationKey] ?? null, $itemsPerPage),
-                $this->itemsPerPage,
+                $itemsPerPage,
                 [
                     'pageParameterName' => $this->paginationKey,
                     // Le tri et les filtres sont ceux de la grille, pas ceux de KnpPaginator.

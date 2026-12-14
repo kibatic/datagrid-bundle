@@ -187,6 +187,12 @@ Requirements
 - PHP 8.1 or higher
 - Doctrine ORM
 
+Pagination
+----------
+
+A page past the last one follows the `page_out_of_range` option of `knp_paginator` (an empty list by default).
+A `page` parameter that is not a positive integer is read as page 1.
+
 Kibatic theme font
 ------------------
 

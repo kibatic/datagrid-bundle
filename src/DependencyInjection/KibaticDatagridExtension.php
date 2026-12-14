@@ -20,8 +20,8 @@ class KibaticDatagridExtension extends Extension implements PrependExtensionInte
         );
         $loader->load('services.yaml');
 
-        // La commande make:datagrid n'existe que si symfony/maker-bundle est installé.
-        if (class_exists(MakerBundle::class)) {
+        // La commande make:datagrid suppose MakerBundle enregistré, pas seulement installé (Flex l'enregistre en dev seulement).
+        if (\in_array(MakerBundle::class, $container->getParameter('kernel.bundles'), true)) {
             $loader->load('maker.yaml');
         }
     }
